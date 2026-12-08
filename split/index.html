@@ -81,6 +81,13 @@
   .dots i { flex:1; height:6px; border-radius:3px; background:#DDE1EA; }
   .dots i.me { background:var(--blue); }
   .dotsnote { font-size:13px; color:var(--ink2); }
+  /* Where to send the money, when it is a card number or any text rather than a link. */
+  .dest { margin-top:16px; padding:14px 16px; border-radius:16px; background:#EBEEF5; display:flex; align-items:center; gap:12px; }
+  .dest div { min-width:0; flex:1; }
+  .dest small { display:block; font-size:12px; color:var(--ink2); }
+  .dest p { font-size:17px; font-weight:650; letter-spacing:.01em; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  .dest button { flex:none; min-height:40px; padding:0 16px; border-radius:999px; border:0; background:var(--blue); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .dest button:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
 
   .actions { width:100%; max-width:420px; display:grid; gap:10px; }
   .pay, .copy {
@@ -138,6 +145,10 @@
       <div class="row"><span id="l-people"></span><b id="people"></b></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <p class="dotsnote" id="dotsnote"></p>
+      <div class="dest" id="dest" hidden>
+        <div><small id="l-dest"></small><p id="destText"></p></div>
+        <button type="button" id="destCopy"></button>
+      </div>
     </div>
   </section>
 
@@ -151,11 +162,11 @@
 <script>
 (function () {
   var strings = {
-    en: { who:"{n}, your share", for:"for {t}", total:"Whole bill", people:"People", dots:"One part of {k} is yours", pay:"Pay {a}", copy:"Copy amount", copied:"Copied", noPay:"Send it the way you usually do.", payNote:"The button opens the page your friend chose for payments.", foot:"Counted with Slope. This page keeps nothing: the numbers live in the link itself.", empty:"This link is incomplete. Ask for it again." },
-    ru: { who:"{n}, твоя доля", for:"за «{t}»", total:"Весь счёт", people:"Человек", dots:"Одна часть из {k} — твоя", pay:"Оплатить {a}", copy:"Скопировать сумму", copied:"Скопировано", noPay:"Переведи любым удобным способом.", payNote:"Кнопка открывает страницу для перевода, которую выбрал твой друг.", foot:"Посчитано в Slope. Страница ничего не хранит: все цифры в самой ссылке.", empty:"Ссылка неполная. Попроси прислать её ещё раз." },
-    uk: { who:"{n}, твоя частка", for:"за «{t}»", total:"Увесь рахунок", people:"Людей", dots:"Одна частина з {k} — твоя", pay:"Сплатити {a}", copy:"Скопіювати суму", copied:"Скопійовано", noPay:"Переказуй будь-яким зручним способом.", payNote:"Кнопка відкриває сторінку для переказу, яку обрав твій друг.", foot:"Пораховано в Slope. Сторінка нічого не зберігає: усі цифри в самому посиланні.", empty:"Посилання неповне. Попроси надіслати його ще раз." },
-    de: { who:"{n}, dein Anteil", for:"für {t}", total:"Ganze Rechnung", people:"Personen", dots:"Ein Teil von {k} ist deiner", pay:"{a} bezahlen", copy:"Betrag kopieren", copied:"Kopiert", noPay:"Überweise es, wie du es gewohnt bist.", payNote:"Der Button öffnet die Zahlungsseite, die dein Freund gewählt hat.", foot:"Berechnet mit Slope. Diese Seite speichert nichts: Die Zahlen stehen im Link selbst.", empty:"Dieser Link ist unvollständig. Bitte schick ihn noch einmal." },
-    pl: { who:"{n}, twoja część", for:"za {t}", total:"Cały rachunek", people:"Osób", dots:"Jedna część z {k} jest twoja", pay:"Zapłać {a}", copy:"Kopiuj kwotę", copied:"Skopiowano", noPay:"Przelej w dowolny wygodny sposób.", payNote:"Przycisk otwiera stronę płatności wybraną przez znajomego.", foot:"Policzone w Slope. Ta strona nic nie zapisuje: liczby są w samym linku.", empty:"Ten link jest niepełny. Poproś o niego jeszcze raz." }
+    en: { dest:"Where to send", destCopy:"Copy", destNote:"Copy the details and send the money in your bank app.", who:"{n}, your share", for:"for {t}", total:"Whole bill", people:"People", dots:"One part of {k} is yours", pay:"Pay {a}", copy:"Copy amount", copied:"Copied", noPay:"Send it the way you usually do.", payNote:"The button opens the page your friend chose for payments.", foot:"Counted with Slope. This page keeps nothing: the numbers live in the link itself.", empty:"This link is incomplete. Ask for it again." },
+    ru: { dest:"Куда перевести", destCopy:"Скопировать", destNote:"Скопируй реквизиты и переведи в приложении банка.", who:"{n}, твоя доля", for:"за «{t}»", total:"Весь счёт", people:"Человек", dots:"Одна часть из {k} — твоя", pay:"Оплатить {a}", copy:"Скопировать сумму", copied:"Скопировано", noPay:"Переведи любым удобным способом.", payNote:"Кнопка открывает страницу для перевода, которую выбрал твой друг.", foot:"Посчитано в Slope. Страница ничего не хранит: все цифры в самой ссылке.", empty:"Ссылка неполная. Попроси прислать её ещё раз." },
+    uk: { dest:"Куди переказати", destCopy:"Скопіювати", destNote:"Скопіюй реквізити й переказуй у застосунку банку.", who:"{n}, твоя частка", for:"за «{t}»", total:"Увесь рахунок", people:"Людей", dots:"Одна частина з {k} — твоя", pay:"Сплатити {a}", copy:"Скопіювати суму", copied:"Скопійовано", noPay:"Переказуй будь-яким зручним способом.", payNote:"Кнопка відкриває сторінку для переказу, яку обрав твій друг.", foot:"Пораховано в Slope. Сторінка нічого не зберігає: усі цифри в самому посиланні.", empty:"Посилання неповне. Попроси надіслати його ще раз." },
+    de: { dest:"Wohin überweisen", destCopy:"Kopieren", destNote:"Kopiere die Angaben und überweise in deiner Banking-App.", who:"{n}, dein Anteil", for:"für {t}", total:"Ganze Rechnung", people:"Personen", dots:"Ein Teil von {k} ist deiner", pay:"{a} bezahlen", copy:"Betrag kopieren", copied:"Kopiert", noPay:"Überweise es, wie du es gewohnt bist.", payNote:"Der Button öffnet die Zahlungsseite, die dein Freund gewählt hat.", foot:"Berechnet mit Slope. Diese Seite speichert nichts: Die Zahlen stehen im Link selbst.", empty:"Dieser Link ist unvollständig. Bitte schick ihn noch einmal." },
+    pl: { dest:"Gdzie przelać", destCopy:"Kopiuj", destNote:"Skopiuj dane i przelej w aplikacji banku.", who:"{n}, twoja część", for:"za {t}", total:"Cały rachunek", people:"Osób", dots:"Jedna część z {k} jest twoja", pay:"Zapłać {a}", copy:"Kopiuj kwotę", copied:"Skopiowano", noPay:"Przelej w dowolny wygodny sposób.", payNote:"Przycisk otwiera stronę płatności wybraną przez znajomego.", foot:"Policzone w Slope. Ta strona nic nie zapisuje: liczby są w samym linku.", empty:"Ten link jest niepełny. Poproś o niego jeszcze raz." }
   };
   var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   var s = strings[lang] || strings.en;
@@ -212,6 +223,24 @@
     set("note", s.payNote);
   } else {
     set("note", s.noPay);
+  }
+
+  var details = String(data.d || "").slice(0, 160).trim();
+  if (details) {
+    el("dest").hidden = false;
+    set("l-dest", s.dest);
+    set("destText", details);
+    if (pay.hidden) set("note", s.destNote);
+    var destCopy = el("destCopy");
+    destCopy.textContent = s.destCopy;
+    destCopy.addEventListener("click", function () {
+      // A card number is copied as digits only, ready to paste into a bank app.
+      var digits = details.replace(/[\s-]/g, "").match(/\d{12,19}/);
+      var text = digits ? digits[0] : details;
+      try { navigator.clipboard.writeText(text).then(function () {
+        destCopy.textContent = s.copied; setTimeout(function () { destCopy.textContent = s.destCopy; }, 1600);
+      }, function () {}); } catch (e) {}
+    });
   }
 
   var copy = el("copy");
