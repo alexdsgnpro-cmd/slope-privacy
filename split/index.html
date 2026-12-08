@@ -30,14 +30,20 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* The home screen's December pattern: night blues turning around a point low on the right
-     (the app's "swirl" with the "home-12" seed), melted into haze, darkened at the top, with grain. */
-  .sky { position:fixed; inset:0; z-index:-1; overflow:hidden; background:var(--night); }
-  .sky i { position:absolute; inset:-30%; display:block;
-    background:conic-gradient(from 246.6deg at 60.6% 65.6%, #7F9CF0, var(--deep), var(--navy), #3A5BD9, var(--night), var(--deep), #7F9CF0);
-    filter:blur(min(14vmin, 90px)) saturate(1.15); transform:scale(1.15); }
+  /* The home screen's sky, sampled from the app: near-black at the top, muted night blue in
+     the middle, a soft periwinkle light pooling in the bottom-left corner and a darker
+     shoulder on the right. Taller than the screen so Safari's see-through bars sit on it too. */
+  .sky { position:fixed; top:0; left:0; right:0; height:calc(100lvh + 200px); z-index:-1; overflow:hidden; background:#000; }
+  .sky i { position:absolute; inset:-10%; display:block;
+    background:
+      radial-gradient(70% 45% at 0% 92%, #8299D6 0%, #6580C2 22%, rgba(76,102,171,.7) 42%, transparent 72%),
+      radial-gradient(55% 40% at 26% 70%, rgba(109,121,160,.45), transparent 70%),
+      radial-gradient(60% 45% at 100% 80%, rgba(10,20,64,.95), transparent 72%),
+      radial-gradient(50% 30% at 85% 40%, rgba(5,12,44,.8), transparent 70%),
+      linear-gradient(180deg, #000 0%, #030826 14%, #07164B 30%, #15285C 46%, #22386F 62%, #2A4282 80%, #22387A 100%);
+    filter:blur(28px); }
   .sky::before { content:""; position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 100%); }
+    background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 35%); }
   .sky::after { content:""; position:absolute; inset:0; z-index:2; background:var(--grain); background-size:200px; opacity:.55; mix-blend-mode:overlay; }
   [hidden] { display:none !important; }
 
