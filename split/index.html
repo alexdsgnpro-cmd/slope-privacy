@@ -19,7 +19,8 @@
   :root {
     --night:#000; --navy:#070C2E; --deep:#13238A; --blue:#3060FF; --ice:#DDF7FF; --sky:#9FDCF5;
     --paper:#F7F8FB; --ink:#0A0A0B; --ink2:#7A7F8A;
-    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    /* Grey noise like the app's Grain: overlay darkens and lightens, so it reads as print, not dust. */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.45 .45 .45 0 -.18  .45 .45 .45 0 -.18  .45 .45 .45 0 -.18  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   * { box-sizing:border-box; margin:0; }
   html, body { min-height:100%; }
@@ -37,7 +38,7 @@
     filter:blur(min(14vmin, 90px)) saturate(1.15); transform:scale(1.15); }
   .sky::before { content:""; position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 100%); }
-  .sky::after { content:""; position:absolute; inset:0; z-index:2; background:var(--grain); opacity:.22; mix-blend-mode:overlay; }
+  .sky::after { content:""; position:absolute; inset:0; z-index:2; background:var(--grain); background-size:200px; opacity:.55; mix-blend-mode:overlay; }
   [hidden] { display:none !important; }
 
   main {
@@ -58,7 +59,7 @@
     box-shadow:0 30px 60px -20px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.14);
     transform-style:preserve-3d; transition:transform .25s ease-out; will-change:transform;
   }
-  .card::after { content:""; position:absolute; inset:0; background:var(--grain); opacity:.28; mix-blend-mode:overlay; pointer-events:none; }
+  .card::after { content:""; position:absolute; inset:0; background:var(--grain); background-size:200px; opacity:.6; mix-blend-mode:overlay; pointer-events:none; }
   .shine { position:absolute; inset:-40%; pointer-events:none; opacity:.0; transition:opacity .3s;
     background:radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.28), transparent 40%); }
   .card:hover .shine { opacity:1; }
