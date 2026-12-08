@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Slope · Split</title>
+<style>
+  /* The share of a split bill, opened by a friend without the app. Everything shown comes
+     from the part of the link after "#", which the browser never sends to the server. */
+  :root { color-scheme: light dark; --ink:#0B1020; --ink2:#5B6275; --sheet:#FFFFFF; --fill:#F1F3F7; --blue:#2F5BFF; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#F4F6FB; --ink2:#9AA1B4; --sheet:#0E1424; --fill:#182036; } }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: #05070F; color: var(--ink);
+    display: flex; flex-direction: column;
+  }
+  .hero {
+    background: linear-gradient(160deg, #2F5BFF 0%, #14226B 45%, #05070F 100%);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top, 0px) + 40px) max(6vw, 22px, env(safe-area-inset-right, 0px)) 72px max(6vw, 22px, env(safe-area-inset-left, 0px));
+  }
+  .mark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; opacity: .9; }
+  .hello { margin-top: 36px; font-size: 20px; font-weight: 600; opacity: .85; }
+  .amount { margin-top: 6px; font-size: clamp(48px, 15vw, 76px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; white-space: nowrap; }
+  .for { margin-top: 10px; font-size: 18px; opacity: .8; overflow-wrap: anywhere; }
+  .sheet {
+    flex: 1; background: var(--sheet); border-radius: 28px 28px 0 0; margin-top: -32px;
+    padding: 28px max(6vw, 22px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) max(6vw, 22px, env(safe-area-inset-left, 0px));
+  }
+  .wrap { max-width: 520px; }
+  .rows { background: var(--fill); border-radius: 20px; padding: 6px 18px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .row + .row { border-top: 1px solid rgba(127,127,127,.18); }
+  .row span:first-child { color: var(--ink2); }
+  .row span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pay {
+    display: flex; align-items: center; justify-content: center; margin-top: 20px; min-height: 56px;
+    border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none;
+  }
+  .note { margin-top: 14px; color: var(--ink2); font-size: 14px; }
+  .foot { margin-top: 32px; color: var(--ink2); font-size: 13px; }
+  .empty { margin-top: 36px; font-size: 22px; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="mark">Slope</div>
+  <div id="share">
+    <p class="hello" id="hello"></p>
+    <p class="amount" id="amount"></p>
+    <p class="for" id="for"></p>
+  </div>
+  <p class="empty" id="empty" hidden></p>
+</header>
+<main class="sheet">
+  <div class="wrap" id="details">
+    <div class="rows">
+      <div class="row"><span id="l-total"></span><span id="total"></span></div>
+      <div class="row"><span id="l-people"></span><span id="people"></span></div>
+    </div>
+    <a class="pay" id="pay" rel="noopener noreferrer" hidden></a>
+    <p class="note" id="note"></p>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+<script>
+(function () {
+  var strings = {
+    en: { hello: "Hi, {n}! Your share", for: "for {t}", total: "Whole bill", people: "People", pay: "Pay", noPay: "Send it the way you usually do.", payNote: "The button opens the page your friend chose for payments.", foot: "Counted with Slope. This page keeps nothing: the numbers live in the link itself.", empty: "This link is incomplete. Ask for it again." },
+    ru: { hello: "Привет, {n}! Твоя доля", for: "за «{t}»", total: "Весь счёт", people: "Человек", pay: "Оплатить", noPay: "Переведи любым удобным способом.", payNote: "Кнопка открывает страницу для перевода, которую выбрал твой друг.", foot: "Посчитано в Slope. Страница ничего не хранит: все цифры в самой ссылке.", empty: "Ссылка неполная. Попроси прислать её ещё раз." },
+    uk: { hello: "Привіт, {n}! Твоя частка", for: "за «{t}»", total: "Увесь рахунок", people: "Людей", pay: "Сплатити", noPay: "Переказуй будь-яким зручним способом.", payNote: "Кнопка відкриває сторінку для переказу, яку обрав твій друг.", foot: "Пораховано в Slope. Сторінка нічого не зберігає: усі цифри в самому посиланні.", empty: "Посилання неповне. Попроси надіслати його ще раз." },
+    de: { hello: "Hallo {n}! Dein Anteil", for: "für {t}", total: "Ganze Rechnung", people: "Personen", pay: "Bezahlen", noPay: "Überweise es, wie du es gewohnt bist.", payNote: "Der Button öffnet die Zahlungsseite, die dein Freund gewählt hat.", foot: "Berechnet mit Slope. Diese Seite speichert nichts: Die Zahlen stehen im Link selbst.", empty: "Dieser Link ist unvollständig. Bitte schick ihn noch einmal." },
+    pl: { hello: "Cześć, {n}! Twoja część", for: "za {t}", total: "Cały rachunek", people: "Osób", pay: "Zapłać", noPay: "Przelej w dowolny wygodny sposób.", payNote: "Przycisk otwiera stronę płatności wybraną przez znajomego.", foot: "Policzone w Slope. Ta strona nic nie zapisuje: liczby są w samym linku.", empty: "Ten link jest niepełny. Poproś o niego jeszcze raz." }
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var s = strings[lang] || strings.en;
+  document.documentElement.lang = strings[lang] ? lang : "en";
+
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  function fill(template, values) { return template.replace(/\{(\w)\}/g, function (_, k) { return values[k] || ""; }); }
+  function money(value, currency) {
+    var number = Number(value);
+    if (!isFinite(number)) return "";
+    try { return new Intl.NumberFormat(document.documentElement.lang, { style: "currency", currency: currency }).format(number); }
+    catch (e) { return number.toFixed(2) + " " + currency; }
+  }
+  function read() {
+    try {
+      var code = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+      while (code.length % 4) code += "=";
+      var bytes = Uint8Array.from(atob(code), function (c) { return c.charCodeAt(0); });
+      var data = JSON.parse(new TextDecoder().decode(bytes));
+      return data && data.a && data.c ? data : null;
+    } catch (e) { return null; }
+  }
+
+  var data = read();
+  if (!data) {
+    document.getElementById("share").hidden = true;
+    document.getElementById("details").hidden = true;
+    var empty = document.getElementById("empty");
+    empty.hidden = false;
+    empty.textContent = s.empty;
+    return;
+  }
+  var currency = String(data.c).slice(0, 3).toUpperCase();
+  set("hello", fill(s.hello, { n: String(data.n || "").slice(0, 60) }));
+  set("amount", money(data.a, currency));
+  set("for", data.t ? fill(s.for, { t: String(data.t).slice(0, 120) }) : "");
+  set("l-total", s.total);
+  set("total", data.s ? money(data.s, currency) : "—");
+  set("l-people", s.people);
+  set("people", data.k ? String(parseInt(data.k, 10) || "—") : "—");
+  set("foot", s.foot);
+
+  var pay = document.getElementById("pay");
+  var link = String(data.p || "");
+  if (/^https:\/\/[^\s]+$/i.test(link)) {
+    pay.href = link;
+    pay.textContent = s.pay + " " + money(data.a, currency);
+    pay.hidden = false;
+    set("note", s.payNote);
+  } else {
+    set("note", s.noPay);
+  }
+  document.title = "Slope · " + money(data.a, currency);
+})();
+</script>
+</body>
+</html>
