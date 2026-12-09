@@ -55,14 +55,14 @@ a{color:inherit}
 /* Floating island */
 :root{--island:56px;--top:calc(var(--island) + 24px)}
 .top{position:fixed;left:0;right:0;top:0;z-index:50;height:0;pointer-events:none}
-.island{pointer-events:auto;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:block;width:min(calc(100vw - 2 * var(--pad)),520px);padding:0 8px 0 10px;border-radius:calc(var(--island) / 2);color:#fff;
-  will-change:left,top,width;
-  background:rgba(8,9,12,.78);-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09) inset;
-  animation:drop .9s cubic-bezier(.2,.9,.2,1) both}
-.island.anim{transition:background-color .35s,box-shadow .35s,padding .35s,-webkit-backdrop-filter .35s,backdrop-filter .35s}
-.island.anim .brand{transition:padding .35s}
+.island{pointer-events:auto;position:absolute;top:0;left:0;transform:translate3d(calc(50vw - 50%),calc(12px + env(safe-area-inset-top,0px)),0);display:block;width:min(calc(100vw - 2 * var(--pad)),520px);padding:0 8px 0 10px;border-radius:calc(var(--island) / 2);color:#fff;
+  will-change:transform;animation:drop .9s cubic-bezier(.2,.9,.2,1) both}
+.glass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;will-change:opacity;
+  background:rgba(8,9,12,.86);-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09) inset}
+.island.anim{transition:transform .35s cubic-bezier(.2,.9,.2,1),width .35s cubic-bezier(.2,.9,.2,1)}
+.island.anim .glass{transition:opacity .3s}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--island)}
-@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.92)}}
+@keyframes drop{from{opacity:0}}
 .brand{display:flex;align-items:center;padding:0 10px;height:40px;color:#fff;text-decoration:none}
 .brand svg{height:24px;width:auto;display:block}
 .right{display:flex;align-items:center;gap:6px}
@@ -133,8 +133,8 @@ h2{font-size:clamp(24px,2.3vw,32px);line-height:1.08}
 .homegrad>*{position:relative;z-index:3}
 
 /* Hero */
-.hero{height:max(560px,calc(100svh - 2 * var(--pad)));padding-top:calc(var(--island) + clamp(44px,5.5svh,64px))!important;padding-bottom:clamp(22px,3.4svh,52px)!important;padding:clamp(28px,3.4vw,52px);justify-content:space-between}
-.hero h1{font-size:clamp(34px,min(6.2vw,7.2svh),100px);line-height:.95;letter-spacing:-.055em;margin-top:clamp(12px,2svh,22px);max-width:11ch}
+.hero{height:max(560px,calc(100svh - 2 * var(--pad)));padding-top:calc(var(--island) + clamp(56px,7svh,80px))!important;padding-bottom:clamp(22px,3.4svh,52px)!important;padding:clamp(28px,3.4vw,52px);justify-content:space-between}
+.hero h1{font-size:clamp(34px,min(6.2vw,7.2svh),100px);line-height:.95;letter-spacing:-.055em;margin-top:0;max-width:11ch}
 .hero .lead{font-size:16px;max-width:44ch;margin-top:clamp(10px,2svh,20px);color:rgba(255,255,255,.7)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.6svh,28px)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:default}
@@ -266,6 +266,7 @@ h2{font-size:clamp(24px,2.3vw,32px);line-height:1.08}
 .shield svg{width:28px;height:28px}
 
 /* Languages */
+.langsb .lgc{margin-top:14px;padding-top:14px;border-top:1px solid rgba(127,127,127,.18)}
 .langsb .nineteen{font-size:clamp(96px,9vw,150px);font-weight:600;letter-spacing:-.07em;line-height:.85;margin-top:auto;padding-top:20px}
 .word{height:1.3em;overflow:hidden;font-size:22px;font-weight:500;letter-spacing:-.03em;margin-top:12px}
 .word span{display:block;animation:none}
@@ -323,6 +324,7 @@ footer a:hover{color:var(--ink)}
   body,.b p,.hero .lead,.plan ul{font-size:15px}
   .b{padding:22px}
   .hero{padding:26px 22px}
+  .hero{padding-top:calc(var(--island) + 100px)!important}
   .hero{min-height:calc(100svh - 2 * var(--pad))}
   .phonebox{min-height:560px}
   .pro{grid-template-columns:1fr}.pro .intro{grid-column:auto}
@@ -355,7 +357,6 @@ footer a:hover{color:var(--ink)}
   <!-- Hero: the daily limit, with the app's ruler you can drag -->
   <section class="b dark hero homegrad span-8" style="--d:0">
     <div>
-      <span class="pill"><i></i><span data-i="pill">Your personal money assistant</span></span>
       <h1 data-i="h1">How much can I spend today?</h1>
       <p class="lead" data-i="lead">Slope turns your income and savings into a daily limit that updates after every purchase. Spend less today, and tomorrow gets a little more.</p>
       <div class="cta">
@@ -480,9 +481,10 @@ footer a:hover{color:var(--ink)}
 
   <!-- Languages -->
   <section class="b langsb span-4" style="--d:11">
-    <h2 data-i="lgT">Speaks your language</h2>
+    <h2 data-i="lgT">Your language, your currency</h2>
     <div class="nineteen num">19</div>
     <div class="muted" data-i="lgP">languages, from English and Українська to Қазақша and Suomi</div>
+    <p class="lgc" data-i="lgC">And any currency, with a built-in converter for trips and shopping abroad.</p>
     <div class="word" aria-hidden="true"><span id="word">Budget</span></div>
   </section>
 
@@ -553,7 +555,7 @@ function systemLang(){
 }
 /* Each language shows its own currency, with amounts a local would recognise.
    Base amounts are in US dollars; F scales them and rounds to a natural step. */
-var CUR={en:["USD",1],uk:["UAH",40],ru:["RUB",90],de:["EUR",1],es:["EUR",1],fr:["EUR",1],it:["EUR",1],pl:["PLN",4],ro:["RON",5],kk:["KZT",500],pt:["EUR",1],tr:["TRY",40],nl:["EUR",1],cs:["CZK",25],sk:["EUR",1],sv:["SEK",10],nb:["NOK",10],da:["DKK",7],fi:["EUR",1]},F=1;
+var CUR={en:["USD",1],uk:["UAH",40],ru:["USD",1],de:["EUR",1],es:["EUR",1],fr:["EUR",1],it:["EUR",1],pl:["PLN",4],ro:["RON",5],kk:["KZT",500],pt:["EUR",1],tr:["TRY",40],nl:["EUR",1],cs:["CZK",25],sk:["EUR",1],sv:["SEK",10],nb:["NOK",10],da:["DKK",7],fi:["EUR",1]},F=1;
 function sc(v){if(F===1)return v;var x=v*F,st=F>=100?10:F>=10?5:1;return Math.round(x/st)*st||Math.round(x)}
 function money(v){return NF.format(sc(v))}
 function whole(v){return WF.format(sc(v))}
@@ -621,15 +623,14 @@ var top=document.querySelector(".top"),heroEl=document.querySelector(".hero"),is
 function dockGeometry(){var r=heroEl.getBoundingClientRect(),pad=parseFloat(getComputedStyle(heroEl).paddingLeft)||28,vw=document.documentElement.clientWidth,gut=parseFloat(getComputedStyle(document.querySelector(".wrap")).paddingLeft)||20;
   dock={l:r.left+pad,t:r.top+scrollY+Math.min(pad,36)-8,w:r.width-pad*2,fw:Math.min(vw-gut*2,520),vw:vw,ft:12};morph()}
 function mix(a,b,k){return a+(b-a)*k}
+var glass=document.createElement("div");glass.className="glass";island.insertBefore(glass,island.firstChild);
 function morph(){ticking=false;if(!dock.w)return;
   var k=Math.min(1,Math.max(0,scrollY/180));k=k*k*(3-2*k);var g=island.classList.contains("open")?1:k;
-  var w=mix(dock.w,dock.fw,k),l=mix(dock.l,(dock.vw-dock.fw)/2,k),t=mix(dock.t-scrollY*(1-k),dock.ft,k);
-  island.style.transform="none";island.style.left=l+"px";island.style.top=Math.max(dock.ft,t)+"px";island.style.width=w+"px";
-  island.style.padding="0 "+mix(0,8,g)+"px 0 "+mix(0,10,g)+"px";
-  island.style.backgroundColor="rgba(8,9,12,"+(.86*g).toFixed(3)+")";
-  var b="saturate("+mix(1,1.6,g).toFixed(2)+") blur("+(22*g).toFixed(1)+"px)";island.style.backdropFilter=b;island.style.webkitBackdropFilter=b;
-  island.style.boxShadow="0 18px 40px -18px rgba(0,0,0,"+(.55*g).toFixed(3)+"),0 0 0 1px rgba(255,255,255,"+(.09*g).toFixed(3)+") inset";
-  document.querySelector(".brand").style.paddingLeft=mix(0,10,g)+"px";
+  /* docked: no glass, so the island's own inner padding (10px + brand 10px) is pulled out to line up with the hero text */
+  var w=mix(dock.w,dock.fw,k)+42*(1-g),x=mix(dock.l,(dock.vw-dock.fw)/2,k)-27*(1-g),y=Math.max(dock.ft,mix(dock.t-scrollY*(1-k),dock.ft,k));
+  island.style.width=w.toFixed(1)+"px";
+  island.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
+  glass.style.opacity=g.toFixed(3);
 }
 dockGeometry();
 addEventListener("resize",dockGeometry);
