@@ -2,97 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Slope — Privacy Policy</title>
+<link rel="canonical" href="https://slope.moly.digital/">
+<link rel="alternate" hreflang="en" href="https://slope.moly.digital/en/">
+<link rel="alternate" hreflang="ru" href="https://slope.moly.digital/ru/">
+<link rel="alternate" hreflang="uk" href="https://slope.moly.digital/uk/">
+<link rel="alternate" hreflang="de" href="https://slope.moly.digital/de/">
+<link rel="alternate" hreflang="es" href="https://slope.moly.digital/es/">
+<link rel="alternate" hreflang="fr" href="https://slope.moly.digital/fr/">
+<link rel="alternate" hreflang="it" href="https://slope.moly.digital/it/">
+<link rel="alternate" hreflang="pl" href="https://slope.moly.digital/pl/">
+<link rel="alternate" hreflang="ro" href="https://slope.moly.digital/ro/">
+<link rel="alternate" hreflang="kk" href="https://slope.moly.digital/kk/">
+<link rel="alternate" hreflang="pt" href="https://slope.moly.digital/pt/">
+<link rel="alternate" hreflang="tr" href="https://slope.moly.digital/tr/">
+<link rel="alternate" hreflang="nl" href="https://slope.moly.digital/nl/">
+<link rel="alternate" hreflang="cs" href="https://slope.moly.digital/cs/">
+<link rel="alternate" hreflang="sk" href="https://slope.moly.digital/sk/">
+<link rel="alternate" hreflang="sv" href="https://slope.moly.digital/sv/">
+<link rel="alternate" hreflang="nb" href="https://slope.moly.digital/nb/">
+<link rel="alternate" hreflang="da" href="https://slope.moly.digital/da/">
+<link rel="alternate" hreflang="fi" href="https://slope.moly.digital/fi/">
+<link rel="alternate" hreflang="x-default" href="https://slope.moly.digital/">
+<script>
+(function(){
+  var codes=["en", "ru", "uk", "de", "es", "fr", "it", "pl", "ro", "kk", "pt", "tr", "nl", "cs", "sk", "sv", "nb", "da", "fi"], pick=null;
+  try{var saved=localStorage.getItem('slope-lang');if(codes.indexOf(saved)>=0)pick=saved}catch(e){}
+  var hash=location.hash.replace('#','');
+  if(codes.indexOf(hash)>=0)pick=hash;
+  if(!pick){
+    var list=navigator.languages||[navigator.language||'en'];
+    for(var i=0;i<list.length&&!pick;i++){
+      var tag=String(list[i]).toLowerCase(), base=tag.split('-')[0];
+      if(base==='no'||base==='nn')base='nb';
+      if(codes.indexOf(base)>=0)pick=base;
+    }
+  }
+  location.replace('../'+(pick||'en')+'/');
+})();
+</script>
 <style>
-:root{color-scheme:light dark;--bg:#F3F4F6;--card:#fff;--ink:#0A0A0B;--muted:#5F636B;--blue:#3060FF}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#0E0F12;--ink:#F5F5F7;--muted:#9A9EA6;--blue:#7FA0FF}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:48px max(5vw,20px) 64px}
-nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
-nav a{color:var(--blue);text-decoration:none;font-weight:500}
-article{background:var(--card);border-radius:24px;padding:32px max(4vw,20px);margin-bottom:32px}
-h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
-.date{color:var(--muted);margin:0 0 28px;font-size:15px}
-h2{font-size:20px;margin:28px 0 6px}
+@font-face{font-family:Onest;src:url(../fonts/Onest.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#F3F4F6;--card:#fff;--ink:#0A0A0B;--muted:#5F636B;--line:#E7E8EB;--blue:#3060FF}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#0E0F12;--ink:#F5F5F7;--muted:#9A9EA6;--line:#25272D;--blue:#7FA0FF}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em}
+main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.lang{position:relative}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 34px 8px 16px;cursor:pointer}
+.lang:after{content:"";position:absolute;right:15px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+article{background:var(--card);border-radius:28px;padding:36px max(4vw,20px) 40px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:0 0 8px;overflow-wrap:anywhere}
+.date{color:var(--muted);margin:0 0 8px;font-size:15px}
+h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:32px 0 8px}
 p{margin:0;color:var(--muted)}
 a{color:var(--blue)}
+@media (max-width:600px){h1{font-size:20px;line-height:1.2}h2{font-size:17px;margin-top:26px}article{padding:26px 20px 30px;border-radius:24px}}
+footer{margin-top:32px;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+footer nav a{color:var(--muted);text-decoration:none}
+footer nav a[aria-current]{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#en">English</a><a href="#uk">Українська</a><a href="#ru">Русский</a></nav>
-<article id="en" lang="en">
+<header><span class="brand">Slope</span></header>
+<article>
 <h1>Privacy Policy</h1>
-<p class="date">Updated 5 December 2026</p>
-<h2>In short</h2>
-<p>Slope has no accounts, no ads, no analytics and no tracking. Your budget is kept on your iPhone, and the developer cannot see it. A few features go online; each one is described below with exactly what it sends.</p>
-<h2>What stays on your iPhone</h2>
-<p>Entries, budgets, goals, cards, subscriptions and settings are stored only on your iPhone and shared only with the Slope widget on the same phone. If iCloud Backup is on, Apple includes them in your device backup under Apple&#x27;s privacy policy. Slope has no server that stores your data.</p>
-<h2>Smart recognition</h2>
-<p>Slope reads receipts and dictated phrases with your iPhone&#x27;s own tools: Apple&#x27;s text recognition and, where Apple Intelligence is available and supports the language, Apple&#x27;s on-device model, which reads the text recognised on the receipt and the dictated phrase. Slope sends neither anywhere. Slope Pro users can turn on recognition with Google Gemini in Settings; it stays off until you do. While it is on, the receipt photo (reduced to 1600 pixels) or the dictated phrase is sent to Google Gemini through Google Firebase to read the amount, shop, date and category. Slope keeps no copy on any server. Firebase also sends technical details such as the app and library version. Google processes the request under its terms for paid Gemini API services: it does not use it to improve its products, but may keep it for a limited time to detect abuse. You can turn it off at any time in Settings.</p>
-<h2>Voice entries</h2>
-<p>Dictation uses Apple&#x27;s speech recognition and the microphone only while you are dictating. When your iPhone supports your language on device, the audio never leaves the phone. Otherwise Apple processes it on its servers under Apple&#x27;s privacy policy.</p>
-<h2>Receipts, bank statements and Apple Pay</h2>
-<p>Unless you turn on Google Gemini, receipts are read on your iPhone with Apple&#x27;s text recognition, and the camera is used only while you scan. Bank statements you import are read on the phone. The Apple Pay automation in the Shortcuts app passes the amount, shop and card name straight to Slope on the same iPhone.</p>
-<h2>Exchange rates and shop logos</h2>
-<p>Slope downloads public exchange rates from open.er-api.com. For well-known shops and services it downloads the logo from Google&#x27;s favicon service, sending only the shop&#x27;s website address, such as netflix.com. Neither request contains your entries or anything about you, but like any website these services see your IP address.</p>
-<h2>Purchases and notifications</h2>
-<p>Slope Pro is bought through the App Store. Apple handles the payment, and Slope never sees your card details; the app only asks the App Store whether this Apple Account has Slope Pro. Reminders and notifications are scheduled on your iPhone.</p>
-<h2>Children</h2>
-<p>Slope is not aimed at children under 13. Budgets for kids are meant to be kept by their parents.</p>
-<h2>Your choices</h2>
-<p>You can export your entries to CSV or delete them in Settings, and deleting Slope removes all of its data from the phone. Because Slope keeps nothing on its own servers, there is no copy for us to send you or delete.</p>
-<h2>Changes and contact</h2>
-<p>If this policy changes, the new version appears here with a new date. Questions about privacy: <a href="mailto:slope@moly.digital">slope@moly.digital</a></p>
-</article>
-<article id="uk" lang="uk">
-<h1>Політика конфіденційності</h1>
-<p class="date">Оновлено 5 грудня 2026 року</p>
-<h2>Коротко</h2>
-<p>У Slope немає акаунтів, реклами, аналітики й відстеження. Ваш бюджет зберігається на iPhone, і розробник його не бачить. Кілька функцій виходять в інтернет; нижче про кожну написано, що саме вона надсилає.</p>
-<h2>Що залишається на iPhone</h2>
-<p>Записи, бюджети, цілі, картки, підписки й налаштування зберігаються лише на вашому iPhone і доступні тільки віджету Slope на тому ж телефоні. Якщо увімкнено резервне копіювання iCloud, Apple додає їх до копії пристрою за своєю політикою конфіденційності. Сервера, який зберігав би ваші дані, у Slope немає.</p>
-<h2>Розумне розпізнавання</h2>
-<p>Slope розпізнає чеки й надиктовані фрази засобами самого iPhone: розпізнаванням тексту Apple і, де Apple Intelligence доступна й підтримує мову, моделлю Apple на самому пристрої, яка обробляє текст, розпізнаний на чеку, і надиктовану фразу. Slope нікуди їх не надсилає. Користувачі Slope Pro можуть увімкнути розпізнавання з Google Gemini в Налаштуваннях; доки ви цього не зробите, воно вимкнене. Коли воно увімкнене, фото чека (зменшене до 1600 пікселів) або надиктована фраза надсилається в Google Gemini через Google Firebase, щоб розпізнати суму, магазин, дату й категорію. Slope не зберігає копій на жодних серверах. Firebase також передає технічні дані, наприклад версію застосунку й бібліотеки. Google обробляє запит за своїми умовами для платного Gemini API: не використовує його для покращення своїх продуктів, але може зберігати обмежений час, щоб виявляти зловживання. Вимкнути його можна будь-коли в Налаштуваннях.</p>
-<h2>Записи голосом</h2>
-<p>Для диктування використовується розпізнавання мовлення Apple, а мікрофон працює лише під час диктування. Якщо iPhone підтримує вашу мову на пристрої, звук не залишає телефон. Інакше Apple обробляє його на своїх серверах за своєю політикою конфіденційності.</p>
-<h2>Чеки, банківські виписки та Apple Pay</h2>
-<p>Якщо ви не ввімкнули Google Gemini, чеки читаються на iPhone засобами Apple, а камера працює лише під час сканування. Банківські виписки, які ви імпортуєте, обробляються на телефоні. Автоматизація Apple Pay у застосунку «Команди» передає суму, магазин і назву картки прямо в Slope на тому ж iPhone.</p>
-<h2>Курси валют і логотипи магазинів</h2>
-<p>Slope завантажує загальнодоступні курси валют з open.er-api.com. Для відомих магазинів і сервісів він завантажує логотип із сервісу іконок Google, передаючи лише адресу сайту магазину, наприклад netflix.com. Жоден запит не містить ваших записів чи даних про вас, але, як і будь-який сайт, ці сервіси бачать вашу IP-адресу.</p>
-<h2>Покупки й сповіщення</h2>
-<p>Slope Pro купується через App Store. Оплату обробляє Apple, і Slope ніколи не бачить даних вашої картки; застосунок лише перевіряє в App Store, чи є Slope Pro в цьому акаунті Apple. Нагадування й сповіщення плануються на iPhone.</p>
-<h2>Діти</h2>
-<p>Slope не призначений для дітей до 13 років. Бюджети для дітей ведуть їхні батьки.</p>
-<h2>Ваш вибір</h2>
-<p>У Налаштуваннях можна експортувати записи в CSV або видалити їх, а видалення Slope прибирає всі його дані з телефона. Оскільки Slope нічого не зберігає на власних серверах, у нас немає копії, яку можна було б надіслати вам чи видалити.</p>
-<h2>Зміни й контакти</h2>
-<p>Якщо політика зміниться, нова версія з’явиться тут із новою датою. З питань конфіденційності: <a href="mailto:slope@moly.digital">slope@moly.digital</a></p>
-</article>
-<article id="ru" lang="ru">
-<h1>Политика конфиденциальности</h1>
-<p class="date">Обновлено 5 декабря 2026 года</p>
-<h2>Коротко</h2>
-<p>В Slope нет аккаунтов, рекламы, аналитики и слежки. Ваш бюджет хранится на iPhone, и разработчик его не видит. Несколько функций выходят в интернет; ниже про каждую написано, что именно она отправляет.</p>
-<h2>Что остаётся на iPhone</h2>
-<p>Записи, бюджеты, цели, карты, подписки и настройки хранятся только на вашем iPhone и доступны лишь виджету Slope на том же телефоне. Если включено резервное копирование iCloud, Apple добавляет их в копию устройства по своей политике конфиденциальности. Сервера, который хранил бы ваши данные, у Slope нет.</p>
-<h2>Умное распознавание</h2>
-<p>Slope распознаёт чеки и надиктованные фразы средствами самого iPhone: распознаванием текста Apple и, где Apple Intelligence доступна и поддерживает язык, моделью Apple на самом устройстве, которая обрабатывает текст, распознанный на чеке, и надиктованную фразу. Slope никуда их не отправляет. Пользователи Slope Pro могут включить распознавание с Google Gemini в Настройках; пока вы этого не сделаете, оно выключено. Когда оно включено, фото чека (уменьшенное до 1600 пикселей) или надиктованная фраза отправляется в Google Gemini через Google Firebase, чтобы распознать сумму, магазин, дату и категорию. Slope не хранит копий ни на каких серверах. Firebase также передаёт технические данные, например версию приложения и библиотеки. Google обрабатывает запрос по своим условиям для платного Gemini API: не использует его для улучшения своих продуктов, но может хранить ограниченное время, чтобы выявлять злоупотребления. Выключить его можно в любой момент в Настройках.</p>
-<h2>Записи голосом</h2>
-<p>Для диктовки используется распознавание речи Apple, а микрофон работает только во время диктовки. Если iPhone поддерживает ваш язык на устройстве, звук не покидает телефон. Иначе Apple обрабатывает его на своих серверах по своей политике конфиденциальности.</p>
-<h2>Чеки, банковские выписки и Apple Pay</h2>
-<p>Если вы не включили Google Gemini, чеки читаются на iPhone средствами Apple, а камера работает только во время сканирования. Банковские выписки, которые вы импортируете, обрабатываются на телефоне. Автоматизация Apple Pay в приложении «Команды» передаёт сумму, магазин и название карты прямо в Slope на том же iPhone.</p>
-<h2>Курсы валют и логотипы магазинов</h2>
-<p>Slope загружает общедоступные курсы валют с open.er-api.com. Для известных магазинов и сервисов он загружает логотип из сервиса иконок Google, передавая только адрес сайта магазина, например netflix.com. Ни один запрос не содержит ваших записей или данных о вас, но, как и любой сайт, эти сервисы видят ваш IP-адрес.</p>
-<h2>Покупки и уведомления</h2>
-<p>Slope Pro покупается через App Store. Оплату обрабатывает Apple, и Slope никогда не видит данных вашей карты; приложение только проверяет в App Store, есть ли Slope Pro в этом аккаунте Apple. Напоминания и уведомления планируются на iPhone.</p>
-<h2>Дети</h2>
-<p>Slope не предназначен для детей младше 13 лет. Бюджеты для детей ведут их родители.</p>
-<h2>Ваш выбор</h2>
-<p>В Настройках можно экспортировать записи в CSV или удалить их, а удаление Slope стирает все его данные с телефона. Поскольку Slope ничего не хранит на своих серверах, у нас нет копии, которую можно было бы прислать вам или удалить.</p>
-<h2>Изменения и контакты</h2>
-<p>Если политика изменится, новая версия появится здесь с новой датой. По вопросам конфиденциальности: <a href="mailto:slope@moly.digital">slope@moly.digital</a></p>
+<footer><nav aria-label="Languages"><a href="../en/" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../uk/" lang="uk" hreflang="uk">Українська</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pl/" lang="pl" hreflang="pl">Polski</a><a href="../ro/" lang="ro" hreflang="ro">Română</a><a href="../kk/" lang="kk" hreflang="kk">Қазақша</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../nl/" lang="nl" hreflang="nl">Nederlands</a><a href="../cs/" lang="cs" hreflang="cs">Čeština</a><a href="../sk/" lang="sk" hreflang="sk">Slovenčina</a><a href="../sv/" lang="sv" hreflang="sv">Svenska</a><a href="../nb/" lang="nb" hreflang="nb">Norsk</a><a href="../da/" lang="da" hreflang="da">Dansk</a><a href="../fi/" lang="fi" hreflang="fi">Suomi</a></nav></footer>
 </article>
 </main>
 </body>
