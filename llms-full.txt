@@ -1,0 +1,82 @@
+# Slope — full description
+
+> Slope is a budgeting app for iPhone. It turns income and savings into a daily spending limit that updates after every purchase, so the user always knows how much they can spend today. No servers, no accounts, no ads. 19 languages. Coming soon to the App Store.
+
+Last updated: 2026-12-09
+Website: https://slope.moly.digital/
+Contact: slope@moly.digital
+
+## Who it is for
+
+People who get paid once or twice a month and want to reach payday without running out of money, without keeping a spreadsheet or categorising every transaction by hand.
+
+## Daily spending limit
+
+The user enters their income and how much they want to save. Slope divides the rest of the money by the days left until payday and shows today's limit on the home screen. After every purchase the limit is recalculated. If the user spends less today, tomorrow's limit grows; if they spend more, the difference is spread across the remaining days. A ruler under the number shows how much of today's limit is already spent.
+
+## Adding expenses
+
+- Voice: one sentence such as "coffee 5, taxi 18 and groceries 40" becomes three entries, each in its own category.
+- Receipt scan: the camera reads the shop name, the total and every line of a paper receipt.
+- Apple Pay: payments are logged automatically after a one-minute Shortcuts setup.
+- Manual entry in any currency.
+- Free plan: 3 voice entries and 3 receipt scans per day. Slope Pro: unlimited.
+
+## Forecast to payday
+
+Slope shows how much money will be left on payday at the current pace, and how much can be spent per day to keep it.
+
+## Analytics
+
+Spending by day and by category for the month, shown as a fine ruler of ticks. Tapping a day shows its total. Free for the current month; every past month with Slope Pro.
+
+## Subscriptions
+
+A list of recurring payments with a reminder before each charge.
+
+## Loyalty cards
+
+Store cards are kept in the app and the barcode is shown at the checkout. The right card appears on the Lock Screen when the user arrives at the store.
+
+## Split the bill
+
+The user splits a shared bill and sends each friend a link with their share. Slope marks who has paid back.
+
+## Savings
+
+A safety cushion and savings goals with a monthly amount, plus challenges that make saving a habit.
+
+## Widgets and Siri
+
+A Home Screen widget with today's limit, a traffic-light widget (green, amber or red) and Siri Shortcuts for quick entries.
+
+## Privacy
+
+Slope has no servers and no user accounts. All data is stored on the iPhone and synced only through the user's own iCloud. The developer cannot see anyone's budget. No ads and no third-party tracking. Full policy: https://slope.moly.digital/policy/en/
+
+## Plans
+
+- Free: daily limit, manual entries, Apple Pay logging, subscriptions with reminders, widgets, this month's analytics, 3 voice entries and 3 receipt scans per day.
+- Slope Pro: unlimited voice entries and receipt scans, smarter recognition, bank statement import (CSV and PDF), unlimited savings goals, separate budgets for family and kids, analytics for every past month, a monthly recap. Monthly subscription with a free first week, or a one-time purchase.
+- Slope Family: one shared budget for up to three people, each on their own iPhone, with Slope Pro for everyone.
+
+## Languages
+
+English, Українська, Русский, Deutsch, Español, Français, Italiano, Polski, Română, Қазақша, Português, Türkçe, Nederlands, Čeština, Slovenčina, Svenska, Norsk, Dansk, Suomi.
+
+## Frequently asked questions
+
+**Is Slope free?**
+Yes. The daily limit, manual entries, Apple Pay logging, subscriptions, widgets and this month's analytics are free. Slope Pro adds unlimited voice entries and scans, bank statement import and every past month.
+
+**How is the daily limit calculated?**
+Slope takes your income, sets aside what you want to save and divides the rest by the days left until payday. After every purchase it counts again.
+
+**Where is my data stored?**
+On your iPhone and in your own iCloud. Slope has no servers or accounts, so nobody else can see your budget.
+
+**Which currencies and languages are supported?**
+Any currency, with a built-in converter, and 19 languages.
+
+**Does Slope connect to my bank?**
+No. Slope does not ask for bank logins. Payments are added by voice, receipt, Apple Pay or by hand, and Slope Pro can import a bank statement file (CSV or PDF) that the user exports themselves.

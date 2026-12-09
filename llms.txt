@@ -1,0 +1,33 @@
+# Slope
+
+> Slope is a budgeting app for iPhone that answers one question: how much can I spend today? It turns your income and savings goal into a daily spending limit that updates after every purchase. Expenses can be added by voice, by scanning a receipt, through Apple Pay or by hand. Slope has no servers and no accounts: data stays on the iPhone and in the user's own iCloud. Available in 19 languages. Coming soon to the App Store.
+
+Last updated: 2026-12-09
+
+## Key facts
+
+- Platform: iPhone (iOS 26), with Home Screen widgets and Siri Shortcuts
+- Category: personal finance, budgeting, expense tracking
+- Developer: Slope (contact slope@moly.digital)
+- Price: free to download; optional Slope Pro subscription with a free first week, or a one-time purchase
+- Privacy: no servers, no accounts, no ads, no tracking; data on device and in the user's iCloud
+- Languages: English, Ukrainian, Russian, German, Spanish, French, Italian, Polish, Romanian, Kazakh, Portuguese, Turkish, Dutch, Czech, Slovak, Swedish, Norwegian, Danish, Finnish
+- Currencies: any currency, with a built-in converter
+
+## How the daily limit works
+
+Slope takes the user's income, sets aside what they want to save, and divides the rest by the days left until payday. After every purchase it recalculates. Spending less today makes tomorrow's limit a little higher; spending more spreads the difference over the remaining days.
+
+## Pages
+
+- [Home](https://slope.moly.digital/): features, free and Pro plans, frequently asked questions
+- [Full description for AI systems](https://slope.moly.digital/llms-full.txt): every feature in plain text
+- [Plans and pricing](https://slope.moly.digital/pricing.md): what is free and what Slope Pro and Slope Family add
+- [Privacy policy](https://slope.moly.digital/policy/en/): also available in all 19 languages at /policy/<language code>/
+- [Split the bill links](https://slope.moly.digital/split/): page a friend opens to see their share of a shared bill
+
+## Optional
+
+- [Privacy policy in Ukrainian](https://slope.moly.digital/policy/uk/)
+- [Privacy policy in German](https://slope.moly.digital/policy/de/)
+- [Privacy policy in Spanish](https://slope.moly.digital/policy/es/)
