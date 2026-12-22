@@ -58,6 +58,10 @@
     addEventListener('pointermove', e => { if (e.pointerType !== 'touch') W.move(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
     let rw = innerWidth, rh = innerHeight; addEventListener('resize', () => { if (innerWidth === rw && Math.abs(innerHeight - rh) < 120) return; rw = innerWidth; rh = innerHeight; W.resize(); });
   }
+  // вопросы: плавно открываются и закрываются, открыт только один
+  const acc = [...document.querySelectorAll('.faq details')], shut = d => { if (!d.classList.contains('on')) return; d.classList.remove('on'); clearTimeout(d._t); if (calm) d.open = false; else d._t = setTimeout(() => { d.open = false; d._t = 0; }, 560); };
+  const show = d => { acc.forEach(o => o !== d && shut(o)); clearTimeout(d._t); d._t = 0; d.open = true; if (!calm) d.offsetHeight; d.classList.add('on'); };
+  acc.forEach(d => { d.removeAttribute('name'); d.classList.add('acc'); if (d.open) d.classList.add('on'); $('summary', d).addEventListener('click', e => { e.preventDefault(); d.classList.contains('on') ? shut(d) : show(d); }); d.addEventListener('toggle', () => { if (d.open && !d.classList.contains('on') && !d._t) show(d); }); });
   const lg = $('details.langs'); lg.addEventListener('click', e => { const a = e.target.closest('a'); if (a) try { localStorage['slope-lang'] = a.dataset.l; } catch (e) {} });
   document.addEventListener('pointerdown', e => { if (!lg.contains(e.target)) lg.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape' && lg.open) { lg.open = false; $('summary', lg).focus(); } }); lg.addEventListener('focusout', e => { if (e.relatedTarget && !lg.contains(e.relatedTarget)) lg.open = false; });
   const bar = $('.bar'); let ly = scrollY; addEventListener('scroll', () => { const y = scrollY, d = y - ly; if (y < 80) bar.classList.remove('away'); else if (Math.abs(d) > 4) { bar.classList.toggle('away', d > 0); lg.open = false; } if (Math.abs(d) > 4) ly = y; }, { passive: true });
