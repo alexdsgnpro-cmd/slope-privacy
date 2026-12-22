@@ -12,6 +12,17 @@
   const k = +document.body.dataset.rate, cur = document.body.dataset.cur, money = v => cur === 'KZT' ? Math.round(v * k).toString().replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0₸' : new Intl.NumberFormat(lang, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v * k), sp = $('#sp'), ex = $('[data-ex]'); ex.textContent = ex.dataset.ex.replace('{a}', money(1800));
   const calc = () => { const v = +sp.value, tm = Math.round((1800 - v) / 11); $('.sp-v').textContent = money(v); $('.tm-v').textContent = money(tm); sp.style.setProperty('--v', v / 4.5 + '%'); sp.setAttribute('aria-valuetext', money(v)); if (W) W.month.spend = v; }; sp.addEventListener('input', calc); calc();
 
+  /* заголовок расшифровывается из собственных букв, поэтому работает на любом языке */
+  const split = h => { h._w = []; h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+    for (const n of ns) { const f = document.createDocumentFragment(); for (const s of n.data.split(/([ \n\t]+)/)) if (s.trim()) { const e = document.createElement('span'); e.className = 'dw'; e.textContent = s; f.append(e); h._w.push([e, [...s]]); } else if (s) f.append(s); n.replaceWith(f); } };
+  const decode = h => { if (calm || !h || h._d) return; if (!h._w) split(h);
+    const L = h._w.flatMap(w => w[1]).filter(x => /\p{L}/u.test(x)); if (!L.length) return; const wd = h._w.map(([e]) => e.getBoundingClientRect().width); h._w.forEach(([e], i) => { e.style.width = wd[i] + 'px'; });
+    h._d = 1; const n = h._w.reduce((a, w) => a + w[1].length, 0), t0 = performance.now(), D = Math.min(950, 420 + n * 14);
+    const step = () => { const k = (performance.now() - t0) / D * (n + 9) - 1; let i = 0;
+      for (const [e, cs] of h._w) { let s = ''; for (const c of cs) { const d = k - i++; s += d > 8 ? c : d > 0 ? /\p{L}/u.test(c) ? L[Math.random() * L.length | 0] : c : ''; } e.textContent = s || '\u00a0'; }
+      if (k < n + 8) requestAnimationFrame(step); else { for (const [e, cs] of h._w) { e.textContent = cs.join(''); e.style.width = ''; } h._d = 0; } }; step(); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target); } }), { threshold: .4 }); $$('.sec h2').forEach(h => io.observe(h)); }
+
   try { W = new World($('.gl'), { calm }); } catch (e) { html.classList.add('flat'); console.warn('WebGL недоступен, показываю обычную версию:', e.message); }
   if (W) {
     window.__world = W; const src = JSON.parse($('#screens').textContent); W.lock(); W.start('gate');
@@ -30,12 +41,13 @@
         const f = clamp(y / STEP, 0, N - .001), i = Math.floor(f), l = f - i, h = i ? HOLD : .12, tr = i === N - 1 ? 0 : clamp((l - h) / (1 - h)), c = tr > .5 ? i + 1 : i, a = stops[i], b = stops[Math.min(N - 1, i + 1)]; ground = 0;
         load(a); load(b); if (y > .2 || W.age > 3) load(stops[Math.min(N - 1, i + 2)]);
         W.scrub(F(a), F(b), i === N - 1 ? 0 : calm ? +(tr > .5) : tr, F(a).form === 'screen' && F(b).form === 'screen' ? VIA[i % 3] : 'cloud');
+        const hop = F(a).form === 'screen' && F(b).form === 'screen'; W.fx = { wipe: tr, wk: b === 'ring' || i === N - 1 ? 0 : hop ? .5 : 1, burst: b === 'ring' && i < N - 1 ? tr : 0 };
         const A = pose(a), B = pose(b), e = calm ? +(tr > .5) : ss(tr); P = {}; for (const q in A) P[q] = A[q] + ((B[q] ?? A[q]) - A[q]) * e; if (P.alt === 1) P.fill -= .07 * Math.sin(tr * Math.PI);
-        const mid = tr > .28 && tr < .72, on = mid ? -1 : c; if (on !== shown) { shown = on; panels.forEach((p, j) => { p.classList.toggle('on', j === on); p.classList.toggle('past', j < c || (mid && j === i)); p.inert = j !== on; }); }
+        const mid = tr > .28 && tr < .72, on = mid ? -1 : c; if (on !== shown) { shown = on; panels.forEach((p, j) => { if (j === on && !p.classList.contains('on')) decode($('h1,h2', p)); p.classList.toggle('on', j === on); p.classList.toggle('past', j < c || (mid && j === i)); p.inert = j !== on; }); }
         const d = src.findIndex(x => x[0] === stops[c]); dots.forEach((x, j) => x.classList.toggle('on', j === d)); $('.dots').classList.toggle('on', d >= 0);
       } else {
         if (shown !== -2) { shown = -2; panels.forEach(p => { p.classList.remove('on'); p.inert = true; }); }
-        let c = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < vh * .6) c = s; W.show('gate'); P = pose(c.dataset.pose);
+        let c = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < vh * .6) c = s; W.show('gate'); P = pose(c.dataset.pose); const sw = W.T < 1 && W.A.form !== W.B.form; W.fx = { wipe: sw ? W.T : 0, wk: +sw, burst: 0 };
       }
       panels[N - 1].style.setProperty('--o', 1 - clamp((y - end + .12) / .12));
       Object.assign(W.pose, P, { dim: 1 }); W.frame(t, dt);
