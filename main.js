@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], html = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = x => x * x * (3 - 2 * x), lang = document.body.dataset.lang;
   const stage = $('.stage'), panels = $$('.p'), secs = $$('.sec'), dots = $$('.dots i'), N = panels.length, STEP = 1.25, HOLD = .52, tall = () => innerWidth / innerHeight < .85 || innerWidth < 850;
-  let W = null, lenis = null; const stops = panels.map(p => p.dataset.stop), at = i => stage.offsetTop + (i ? (i + HOLD * .5) * STEP * innerHeight : 0);
+  let W = null, lenis = null; const stops = panels.map(p => p.dataset.stop), TAIL = 1.1, unit = () => stage.offsetHeight / (N * STEP + TAIL), at = i => stage.offsetTop + (i ? (i + HOLD * .5) * STEP * unit() : 0);   // unit: высота экрана, от которой считается сцена. innerHeight не годится: в Safari он растёт, когда прячется панель
   if (!calm) { lenis = new Lenis({ lerp: .11, anchors: false }); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   const flat = () => html.classList.contains('flat');
   const go = (id, now) => { const i = panels.findIndex(p => p.dataset.id === id), e = i >= 0 ? panels[i] : document.getElementById(id); if (!e) return; const y = id === 'top' ? 0 : i >= 0 && !flat() ? at(i) : e.getBoundingClientRect().top + scrollY; lenis && !now ? lenis.scrollTo(y, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) }) : lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); };
@@ -24,7 +24,7 @@
     Object.assign(W.p, pose('hero'), { fill: pose('hero').fill * .7, yaw: -1, h: 6, dim: calm ? 1 : 0 }); let last = 0, acc = 0, cnt = 0, ups = 0, shown = -1, ground = 0;
     gsap.ticker.add(t => {
       const dt = Math.min(.05, t - last || .016); if (last && t - last < .5) { acc += t - last; cnt++; } last = t; if (cnt === 90) { const f = acc / cnt; if (W.age > 4 && f > 1 / 42 && W.q > .7) { W.q = Math.max(.7, W.q * .85); W.resize(); } else if (f < 1 / 56 && W.q < 1 && ups < 3) { ups++; W.q = Math.min(1, W.q / .85); W.resize(); } acc = cnt = 0; }   // слабое устройство: чуть меньше пикселей, но экран телефона остаётся читаемым
-      const vh = innerHeight, y = -stage.getBoundingClientRect().top / vh, end = stage.offsetHeight / vh - 1; let P;
+      const vh = innerHeight, un = unit(), y = -stage.getBoundingClientRect().top / un, end = (stage.offsetHeight - vh) / un; let P;
       W.month.x += (W.month.spend - W.month.x) * (1 - Math.exp(-dt * 9));
       if (y < end + .25) {
         const f = clamp(y / STEP, 0, N - .001), i = Math.floor(f), l = f - i, h = i ? HOLD : .12, tr = i === N - 1 ? 0 : clamp((l - h) / (1 - h)), c = tr > .5 ? i + 1 : i, a = stops[i], b = stops[Math.min(N - 1, i + 1)]; ground = 0;
