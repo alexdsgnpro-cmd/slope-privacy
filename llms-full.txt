@@ -1,8 +1,8 @@
-# Slope — full description
+# Slope: full description
 
 > Slope is a budgeting app for iPhone. It turns income and savings into a daily spending limit that updates after every purchase, so the user always knows how much they can spend today. No servers, no accounts, no ads. 19 languages. Coming soon to the App Store.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-22
 Website: https://slope.moly.digital/
 Contact: slope@moly.digital
 
@@ -25,6 +25,10 @@ The user enters their income and how much they want to save. Slope divides the r
 ## Forecast to payday
 
 Slope shows how much money will be left on payday at the current pace, and how much can be spent per day to keep it.
+
+## Can I afford it?
+
+The user types what they want to buy and what it costs. Slope answers whether it fits today and what happens to the limit.
 
 ## Analytics
 
@@ -52,7 +56,7 @@ A Home Screen widget with today's limit, a traffic-light widget (green, amber or
 
 ## Privacy
 
-Slope has no servers and no user accounts. All data is stored on the iPhone and synced only through the user's own iCloud. The developer cannot see anyone's budget. No ads and no third-party tracking. Full policy: https://slope.moly.digital/policy/en/
+Slope has no servers and no user accounts. All data is stored on the iPhone and synced only through the user's own iCloud. The developer cannot see anyone's budget. No ads and no third-party tracking. Google Gemini is optional and off by default. If the user turns it on in Settings, receipt photos, dictated phrases and questions about spending, together with the last two months of entries, go to Google to be read or answered. Full policy: https://slope.moly.digital/policy/en/
 
 ## Plans
 
@@ -62,21 +66,24 @@ Slope has no servers and no user accounts. All data is stored on the iPhone and 
 
 ## Languages
 
-English, Українська, Русский, Deutsch, Español, Français, Italiano, Polski, Română, Қазақша, Português, Türkçe, Nederlands, Čeština, Slovenčina, Svenska, Norsk, Dansk, Suomi.
+English, Ukrainian, Russian, German, Spanish, French, Italian, Polish, Romanian, Kazakh, Portuguese, Turkish, Dutch, Czech, Slovak, Swedish, Norwegian, Danish, Finnish.
 
 ## Frequently asked questions
-
-**Is Slope free?**
-Yes. The daily limit, manual entries, Apple Pay logging, subscriptions, widgets and this month's analytics are free. Slope Pro adds unlimited voice entries and scans, bank statement import and every past month.
 
 **How is the daily limit calculated?**
 Slope takes your income, sets aside what you want to save and divides the rest by the days left until payday. After every purchase it counts again.
 
+**Is Slope free?**
+Yes. The daily limit, manual entries, Apple Pay logging, subscriptions, widgets and this month's analytics are free.
+
+**Do I need to connect my bank?**
+No. Slope never asks for a bank login. You add expenses by voice, receipt, Apple Pay or by hand. With Slope Pro you can also import a statement file that you export yourself, CSV or PDF.
+
 **Where is my data stored?**
-On your iPhone and in your own iCloud. Slope has no servers or accounts, so nobody else can see your budget.
+On your iPhone and in your own iCloud. Slope has no servers or accounts. Google Gemini is off until you turn it on in Settings: then receipt photos, phrases and questions go to Google to be read.
 
-**Which currencies and languages are supported?**
-Any currency, with a built-in converter, and 19 languages.
+**Which currencies and languages are there?**
+Any currency, with a built-in converter, and 19 languages, including English, Ukrainian and German.
 
-**Does Slope connect to my bank?**
-No. Slope does not ask for bank logins. Payments are added by voice, receipt, Apple Pay or by hand, and Slope Pro can import a bank statement file (CSV or PDF) that the user exports themselves.
+**Who is Slope for?**
+For anyone who wants to make it to payday without running out of money and without keeping a spreadsheet. Enter your income and what you want to save, and Slope shows how much you can spend each day. It works on iPhone.

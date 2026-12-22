@@ -1,6 +1,6 @@
-# Pricing — Slope
+# Pricing: Slope
 
-Last updated: 2026-12-09. Prices are set per country in the App Store and shown there before purchase.
+Last updated: 2026-12-22. Prices are set per country in the App Store and shown there before purchase.
 
 ## Free
 - Price: free

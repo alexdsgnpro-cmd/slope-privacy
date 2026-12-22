@@ -1,33 +1,63 @@
 # Slope
 
-> Slope is a budgeting app for iPhone that answers one question: how much can I spend today? It turns your income and savings goal into a daily spending limit that updates after every purchase. Expenses can be added by voice, by scanning a receipt, through Apple Pay or by hand. Slope has no servers and no accounts: data stays on the iPhone and in the user's own iCloud. Available in 19 languages. Coming soon to the App Store.
+> Slope is a budgeting app for iPhone that answers one question: how much can I spend today? It turns your income and savings goal into a daily spending limit that updates after every purchase. You add expenses by voice, by scanning a receipt, through Apple Pay or by hand. It never asks for a bank login, has no accounts and no ads, and works in 19 languages. Free to use, with an optional Slope Pro plan. Coming soon to the App Store.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-22
 
 ## Key facts
 
-- Platform: iPhone (iOS 26), with Home Screen widgets and Siri Shortcuts
-- Category: personal finance, budgeting, expense tracking
-- Developer: Slope (contact slope@moly.digital)
-- Price: free to download; optional Slope Pro subscription with a free first week, or a one-time purchase
-- Privacy: no servers, no accounts, no ads, no tracking; data on device and in the user's iCloud
+- Platform: iPhone with iOS 26 or later, with Home Screen widgets and Siri Shortcuts. There is no Android or web version.
+- Status: coming soon to the App Store
+- Category: personal finance, daily budget, expense tracker
+- Price: free; optional Slope Pro as a subscription with a free first week or as a one-time purchase
+- Bank connection: none. Slope Pro can import a statement file the user exports (CSV or PDF)
+- Privacy: no servers, no accounts, no ads; data stays on the iPhone and in the user's own iCloud. Google Gemini is an optional reader that is off by default
+- Currencies: any, with a built-in converter
 - Languages: English, Ukrainian, Russian, German, Spanish, French, Italian, Polish, Romanian, Kazakh, Portuguese, Turkish, Dutch, Czech, Slovak, Swedish, Norwegian, Danish, Finnish
-- Currencies: any currency, with a built-in converter
+- Contact: slope@moly.digital
+
+## When Slope is a good fit
+
+- The user wants a single number for today instead of a set of category budgets
+- The user is paid once or twice a month and tends to run short before payday
+- The user does not want to connect a bank account or create an account
+- The user wants to log cash, card and Apple Pay spending quickly, by voice or receipt
+- The user needs a budget app in one of its 19 languages, including Ukrainian, Kazakh and Romanian
+
+## When something else fits better
+
+- The user needs Android, a web app or a desktop app
+- The user wants automatic syncing with bank accounts
+- The user needs investment tracking or business accounting
 
 ## How the daily limit works
 
-Slope takes the user's income, sets aside what they want to save, and divides the rest by the days left until payday. After every purchase it recalculates. Spending less today makes tomorrow's limit a little higher; spending more spreads the difference over the remaining days.
+Slope takes the user's income, sets aside what they want to save, and divides the rest by the days left until payday. After every purchase it recalculates. Example: with $1,800 left for 12 days the limit is $150 a day. Spend $90 today and tomorrow's limit becomes $155.
 
 ## Pages
 
-- [Home](https://slope.moly.digital/): features, free and Pro plans, frequently asked questions
-- [Full description for AI systems](https://slope.moly.digital/llms-full.txt): every feature in plain text
-- [Plans and pricing](https://slope.moly.digital/pricing.md): what is free and what Slope Pro and Slope Family add
-- [Privacy policy](https://slope.moly.digital/policy/en/): also available in all 19 languages at /policy/<language code>/
-- [Split the bill links](https://slope.moly.digital/split/): page a friend opens to see their share of a shared bill
+- [Home](https://slope.moly.digital/): features, plans and questions ([plain text](https://slope.moly.digital/index.txt))
+- [Full description](https://slope.moly.digital/llms-full.txt): every feature in plain text
+- [Plans and pricing](https://slope.moly.digital/pricing.txt): what is free and what Slope Pro and Slope Family add
+- [Privacy policy](https://slope.moly.digital/policy/en/)
 
-## Optional
+## Other languages
 
-- [Privacy policy in Ukrainian](https://slope.moly.digital/policy/uk/)
-- [Privacy policy in German](https://slope.moly.digital/policy/de/)
-- [Privacy policy in Spanish](https://slope.moly.digital/policy/es/)
+- [Ukrainian](https://slope.moly.digital/uk/): the same page in Ukrainian ([plain text](https://slope.moly.digital/uk/index.txt))
+- [Russian](https://slope.moly.digital/ru/): the same page in Russian ([plain text](https://slope.moly.digital/ru/index.txt))
+- [German](https://slope.moly.digital/de/): the same page in German ([plain text](https://slope.moly.digital/de/index.txt))
+- [Spanish](https://slope.moly.digital/es/): the same page in Spanish ([plain text](https://slope.moly.digital/es/index.txt))
+- [French](https://slope.moly.digital/fr/): the same page in French ([plain text](https://slope.moly.digital/fr/index.txt))
+- [Italian](https://slope.moly.digital/it/): the same page in Italian ([plain text](https://slope.moly.digital/it/index.txt))
+- [Polish](https://slope.moly.digital/pl/): the same page in Polish ([plain text](https://slope.moly.digital/pl/index.txt))
+- [Romanian](https://slope.moly.digital/ro/): the same page in Romanian ([plain text](https://slope.moly.digital/ro/index.txt))
+- [Kazakh](https://slope.moly.digital/kk/): the same page in Kazakh ([plain text](https://slope.moly.digital/kk/index.txt))
+- [Portuguese](https://slope.moly.digital/pt/): the same page in Portuguese ([plain text](https://slope.moly.digital/pt/index.txt))
+- [Turkish](https://slope.moly.digital/tr/): the same page in Turkish ([plain text](https://slope.moly.digital/tr/index.txt))
+- [Dutch](https://slope.moly.digital/nl/): the same page in Dutch ([plain text](https://slope.moly.digital/nl/index.txt))
+- [Czech](https://slope.moly.digital/cs/): the same page in Czech ([plain text](https://slope.moly.digital/cs/index.txt))
+- [Slovak](https://slope.moly.digital/sk/): the same page in Slovak ([plain text](https://slope.moly.digital/sk/index.txt))
+- [Swedish](https://slope.moly.digital/sv/): the same page in Swedish ([plain text](https://slope.moly.digital/sv/index.txt))
+- [Norwegian](https://slope.moly.digital/nb/): the same page in Norwegian ([plain text](https://slope.moly.digital/nb/index.txt))
+- [Danish](https://slope.moly.digital/da/): the same page in Danish ([plain text](https://slope.moly.digital/da/index.txt))
+- [Finnish](https://slope.moly.digital/fi/): the same page in Finnish ([plain text](https://slope.moly.digital/fi/index.txt))
